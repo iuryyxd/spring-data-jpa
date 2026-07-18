@@ -1,11 +1,12 @@
 package dev.tech.spring_data_jpa.item;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import dev.tech.spring_data_jpa.categoria.Categoria;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -24,4 +25,7 @@ public class Item {
     // Com a tabela de QrCode usando FK
     @OneToOne
     private QrCode qrCode;
+
+    @ManyToMany
+    private Set<Categoria> categorias = new HashSet<>();
 }
