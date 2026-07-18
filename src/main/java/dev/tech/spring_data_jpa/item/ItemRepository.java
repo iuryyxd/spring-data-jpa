@@ -1,0 +1,6 @@
+package dev.tech.spring_data_jpa.item;
+
+import org.springframework.data.repository.CrudRepository;
+
+public interface ItemRepository extends CrudRepository<Item, Integer> {
+}
