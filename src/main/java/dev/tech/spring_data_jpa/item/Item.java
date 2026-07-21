@@ -23,7 +23,7 @@ public class Item {
     // O JDBC não consegue mapear o QrCode para algum tipo compatível com o banco de dados
     // Pois QrCode é outra tabela, então o @OneToOne diz como relacionar a tabela de Item
     // Com a tabela de QrCode usando FK
-    @OneToOne
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
     private QrCode qrCode;
 
     @ManyToMany
